@@ -1,6 +1,11 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\KategoriController;
+
+Route::get('/kategori', [KategoriController::class, 'index'])->name('kategori.index');
+Route::get('/kategori/search/{keyword}', [KategoriController::class, 'search'])->name('kategori.search');
+Route::get('/kategori/{id}', [KategoriController::class, 'show'])->name('kategori.show');
 
 Route::get('/anggota', function () {
     $anggota_list = [
